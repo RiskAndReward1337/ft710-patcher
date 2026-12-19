@@ -1,0 +1,18 @@
+# Only tracked source files and the release's two deltas belong here.
+*.SFL
+*.sfl
+*.bin
+*.zip
+*.wav
+*.pem
+*.key
+.env*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+build/
+out/
+.idea/
+.vscode/

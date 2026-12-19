@@ -1,0 +1,122 @@
+* {box-sizing: border-box}
+:root {
+  color-scheme: dark;
+  --green: #63e7c6;
+  --text: #f1f5f7;
+  --muted: #a3b3bf;
+  --line: #303b45;
+  --panel: #161e26;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+body {margin:0; background:#0e1419; color:var(--text); font:16px/1.5 "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased}
+.symbols, [hidden] {display:none!important}
+svg {width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; flex:none}
+.shell {width:min(960px, 92%); margin:auto}
+header, nav, nav a, .brand, .row, .privacy, .get, .version, .component, #save, .safety {display:flex; align-items:center}
+header {height:88px; border-bottom:1px solid var(--line); justify-content:space-between}
+.brand {gap:12px; font-size:22px; font-weight:750; letter-spacing:-.8px}
+nav {gap:32px}
+nav a {gap:8px; font-weight:500; color:#c7d5dd; text-decoration:none; font-size:15px}
+nav a span {font:11px var(--mono); border:1px solid #45525c; padding:3px 5px; border-radius:4px}
+nav a:hover, footer a:hover, summary:hover {color:var(--green)}
+a, button {color:var(--green); text-underline-offset:3px}
+button {border:none; background:none; font:inherit; cursor:pointer; padding:0}
+:focus-visible {outline:3px solid #ffba64; outline-offset:4px}
+.intro {position:relative; margin:32px 0; padding:17px 0 19px}
+.introText {position:relative; pointer-events:none}
+.version {font:600 13px var(--mono); color:var(--green); letter-spacing:1.2px; gap:10px}
+.version b {background:#293132; border-radius:4px; padding:4px 7px; color:#ffc283; font-size:12px}
+.version i {height:4px; width:4px; border-radius:50%; background:currentColor}
+h1 {margin:13px 0 11px; font-size:clamp(40px,5.3vw,61px); font-weight:650; line-height:1.06; letter-spacing:-.055em}
+p {margin:0}
+.intro p {font-size:17px; color:#b7c5cf}
+.scope {position:absolute; right:0; top:0; width:47%; height:100%; overflow:hidden; mask-image:linear-gradient(90deg,transparent,black 38%)}
+canvas {display:block; width:100%; height:100%}
+.scope span {position:absolute; top:2px; left:60%; transform:translateX(-50%); font:12px var(--mono); letter-spacing:1px; color:#ffc283; padding:1px 7px; background:#0e1419}
+.panel {display:grid; grid-template-columns:1.1fr 1fr; border-radius:18px; background:var(--panel); border:1px solid #34414c; box-shadow:0 16px 34px #03070a24; overflow:hidden}
+.panel section {padding:29px 32px 25px; position:relative; min-width:0}
+h2 {font-weight:600; font-size:19px; line-height:28px; letter-spacing:-.4px; margin:0}
+.get {position:absolute; right:32px; top:34px; gap:6px; font-size:13px; text-decoration:none; font-weight:550}
+.get:hover, #reset:hover {text-decoration:underline}
+.get svg {width:15px}
+.drop {width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:#112125; min-height:210px; border:1px dashed #467e74; border-radius:12px; margin:22px 0 16px; padding:20px 8px; color:var(--muted); font-size:14px; transition:background .15s,border-color .15s}
+.drop:hover,.drop.drag {border-color:var(--green); background:#152e2f}
+.drop strong {font-size:18px; color:var(--text); letter-spacing:-.3px; font-weight:600}
+.upload {color:var(--green); height:29px; width:29px; margin-bottom:6px}
+.browse {border-radius:7px; padding:8px 18px; font-weight:650; background:var(--green); color:#102420; margin-top:10px}
+.privacy {justify-content:center; color:var(--muted); font-size:13px; gap:7px}
+.privacy svg {width:15px}
+.output {border-left:1px solid var(--line); background:#18212a}
+.row {justify-content:space-between; margin-bottom:15px}
+#reset {font-size:13px}
+.component {gap:14px; font:600 15px var(--mono); letter-spacing:.5px; min-height:63px; border-bottom:1px solid var(--line)}
+.component svg {width:22px; height:22px; color:#a1b6c5}
+.component small {font:13px var(--mono); color:var(--muted); margin-left:7px; letter-spacing:0}
+.component span {font:13px "Segoe UI",system-ui,sans-serif; letter-spacing:0; display:flex; align-items:center; gap:7px; color:var(--muted); margin-left:auto}
+.component span::before {content:""; width:6px; height:6px; border:1.4px solid #758b9c; border-radius:50%}
+.component.valid :is(svg,span) {color:var(--green)}
+.component.valid span::before {background:var(--green); border-color:var(--green)}
+#status,#result {font-size:14px; color:var(--muted); margin:18px 0; line-height:1.45}
+#status {min-height:41px}
+#status.error {color:#ffb18e}
+#status.success {color:var(--green)}
+#save {justify-content:center; border-radius:8px; min-height:49px; font-size:16px; font-weight:650; gap:10px; color:#0a2522; background:var(--green); text-decoration:none}
+#save[aria-disabled="true"] {color:#9aabb8; background:#2b3742; cursor:not-allowed}
+#save[href]:hover,.drop:hover .browse {background:#88f4d8}
+#result {margin-bottom:0}
+.safety {gap:13px; color:#b7c3cb; align-items:flex-start; margin:24px 0; font-size:14px; line-height:1.6}
+.safety strong {color:#f6cb94; font-weight:600}
+.flag {width:19px; height:19px; display:grid; place-content:center; border:1.5px solid #ffc282; border-radius:50%; flex:none; margin-top:2px; font:bold 13px var(--mono); color:#ffc282}
+details {border-block:1px solid var(--line)}
+summary {cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; padding:17px 0; font-weight:550; font-size:15px}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"+"; font:22px var(--mono); color:var(--green)}
+details[open] summary::after {content:"−"}
+.steps {font-size:15px; line-height:1.6; color:#c2cdd6; padding:0 24px 24px 0}
+.steps p {margin-bottom:12px}
+.steps b {color:var(--text)}
+footer {padding:24px 0 36px; color:var(--muted); font-size:13px}
+footer a {color:#c8d6df}
+footer span {padding:0 8px}
+@media (max-width: 930px) {
+ .panel section {padding:24px}
+ .get {right:24px; top:29px}
+ .scope {width:40%}
+ .intro p {max-width:58%}
+ h1 {font-size:clamp(36px,5.5vw,52px)}
+}
+@media (max-width: 750px) {
+ .shell {max-width:540px}
+ header {height:68px}
+ .brand {font-size:19px; gap:8px}
+ .brand img {width:29px; height:29px}
+ nav {gap:17px}
+ nav a {font-size:14px; gap:5px}
+ nav a span {display:none}
+ .panel {grid-template-columns:1fr}
+ .panel section {padding:19px}
+ .output {border:none; border-top:1px solid var(--line)}
+ .get {right:19px; top:23px}
+ .intro {margin:22px 0; padding:4px 0 0}
+ .intro p {font-size:15px; max-width:none}
+ h1 {font-size:clamp(32px,8.9vw,45px); margin:14px 0 8px}
+ .scope {height:38px; width:42%; top:-5px}
+ .scope span {display:none}
+ .drop {margin:15px 0 10px; font-size:13px; min-height:165px; padding:14px 8px; gap:4px}
+ .upload {margin-bottom:2px; height:24px}
+ .drop strong {font-size:16px}
+ .component {min-height:50px; gap:9px; font-size:14px}
+ .component small {font-size:12px; margin-left:3px}
+ .row {margin-bottom:5px}
+ #status {margin:13px 0; min-height:0}
+ .safety {margin:18px 0; font-size:13px}
+ h2 {font-size:17px}
+ footer span {display:block; font-size:0; height:4px}
+}
+@media (max-width:370px) {
+ .panel section {padding:14px}
+ .get {right:14px; top:18px; font-size:12px}
+ .component svg {display:none}
+ .drop span:not(.browse) {max-width:210px}
+ h2 {font-size:16px}
+}
