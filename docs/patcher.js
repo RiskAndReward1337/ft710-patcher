@@ -33,7 +33,7 @@ function clear() {
   selected.clear();
   clearLink();
   display();
-  message("Select both files to create one SD card ZIP.");
+  message("Your files are processed in this browser and never uploaded.");
 }
 async function sha256(data) {
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
@@ -84,7 +84,7 @@ async function accept(input) {
   if (selected.size === files.length) selected.clear();
   display();
   reset.hidden = false;
-  message("Checking original files…");
+  message("Checking original filesâ€¦");
   try {
     const valid = await validate(input);
     if (ticket !== epoch) return;
@@ -92,7 +92,7 @@ async function accept(input) {
     display();
     const missing = files.find(f => !selected.has(f));
     if (missing) return message("Now select the original " + missing.component + " file.");
-    message("Building and verifying both update files…");
+    message("Building and verifying both update filesâ€¦");
     const results = await Promise.all(files.map(file => patch(file, selected.get(file))));
     if (ticket !== epoch) return;
     const zip = updateZip(files, results);
@@ -133,40 +133,3 @@ document.addEventListener("drop", e => {
   choose.classList.remove("drag");
   accept([...e.dataTransfer.files]);
 });
-
-// A static illustrative spectrum, independent of selected files and radio data.
-function drawScope() {
-  const canvas = $("trace");
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  const scale = Math.min(3, window.devicePixelRatio || 1);
-  canvas.width = w * scale;
-  canvas.height = h * scale;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(scale, scale);
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = "#233037";
-  for (let j = 0; j <= 10; j++) {
-    ctx.beginPath(); ctx.moveTo(w*j/10, 0); ctx.lineTo(w*j/10, h); ctx.stroke();
-  }
-  for (let j = 1; j <= 5; j++) {
-    ctx.beginPath(); ctx.moveTo(0, h*j/6); ctx.lineTo(w, h*j/6); ctx.stroke();
-  }
-  const peaks = [[.14,.19,.009],[.27,.33,.015],[.32,.12,.004],[.428,.2,.012],
-    [.542,.19,.012],[.578,.35,.012],[.60,.65,.009],[.62,.40,.013],[.716,.12,.007],
-    [.786,.36,.005],[.803,.21,.006],[.86,.13,.003],[.913,.17,.011]];
-  const path = new Path2D();
-  for (let i = 0; i <= w*2; i++) {
-    const x = i/(w*2);
-    let y = .166 + .012*Math.sin(i*.075) + .024*Math.sin(i*2.81) + .017*Math.cos(i*.97) + .037*Math.sin(i*11.2)*Math.cos(i*3.75);
-    for (const [center, amp, spread] of peaks) y += amp/(1 + ((x-center)/spread)**2);
-    path.lineTo(i/2, h*(1-y));
-  }
-  ctx.strokeStyle = "#62d7bd"; ctx.lineWidth = 1.2; ctx.stroke(path);
-  path.lineTo(w, h); path.lineTo(0, h);
-  const gradient = ctx.createLinearGradient(0,0,0,h);
-  gradient.addColorStop(0, "#41e6be7a"); gradient.addColorStop(1, "#41e6be05");
-  ctx.fillStyle = gradient; ctx.fill(path);
-  ctx.fillStyle = "#ffb36e"; ctx.fillRect(.6*w, 0, 1, h);
-}
-drawScope();
-window.addEventListener("resize", drawScope);

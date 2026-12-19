@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#0e1419">
+  <meta name="theme-color" content="#111111">
   <meta name="description" content="Create the FT-710 KD9WI Edition custom meter and voice keyer update in your browser from original Yaesu firmware.">
   <title>FT-710 KD9WI Edition · Firmware patcher v1.0</title>
   <link rel="icon" href="mark.svg">
@@ -13,78 +13,72 @@
   <script type="module" src="patcher.js"></script>
 </head>
 <body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
-    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
-    <symbol id="display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></symbol>
-    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
-  </svg>
-  <div class="shell">
-    <header>
-      <div class="brand"><img src="mark.svg" width="34" height="34" alt=""> FT-710</div>
-      <nav>
-        <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener"><svg><use href="#book"/></svg> Guide <span>PDF</span></a>
-        <a href="https://github.com/RiskAndReward1337/ft710-patcher">GitHub <svg><use href="#arrow"/></svg></a>
+  <header>
+    <div class="wrap">
+      <strong>KD9WI</strong>
+      <nav aria-label="Resources">
+        <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener">Operator guide (PDF)</a>
+        <a href="https://github.com/RiskAndReward1337/ft710-patcher">GitHub</a>
       </nav>
-    </header>
-    <main>
-      <div class="intro">
-        <div class="scope" aria-hidden="true"><canvas id="trace"></canvas><span>14.250.000</span></div>
-        <div class="introText">
-          <div class="version">FIRMWARE PATCHER <b>v1.0</b></div>
-          <h1>KD9WI Edition</h1>
-          <p>Four customizable meter rows and a voice keyer on PAGE 4.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <section class="input">
-          <h2>Original firmware</h2>
-          <a class="get" href="https://www.yaesu.com/Files/BB2B47AE-1018-01AF-FAE48FDCB1919193/FT-710_Firmware_updata_202402.zip">Get Yaesu ZIP <svg><use href="#download"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>FT-710 <span>KD9WI Edition v1.0</span></h1>
+    <p class="intro">Unofficial firmware for the Yaesu FT-710 with a four-row meter and a voice keyer on PAGE 4.</p>
+
+    <section>
+      <h2><span>1</span> Prepare the files</h2>
+      <div>
+        <p>Use the <a href="https://www.yaesu.com/Files/BB2B47AE-1018-01AF-FAE48FDCB1919193/FT-710_Firmware_updata_202402.zip">original Yaesu ZIP (February 2024)</a> or the two original SFL files below. Previously modified files won’t work.</p>
+        <div class="patcher">
           <input type="file" multiple id="picker" accept=".sfl,.SFL,.zip,.ZIP" hidden>
-          <button id="choose" type="button" class="drop">
-            <svg class="upload"><use href="#upload"/></svg>
-            <strong>Drop firmware here</strong>
-            <span>February 2024 ZIP or both original .SFL files</span>
-            <span class="browse">Choose files</span>
+          <button id="choose" type="button">
+            <strong>Choose files</strong> <span>or drop the ZIP or both SFL files here</span>
           </button>
-          <p class="privacy"><svg><use href="#lock"/></svg>Your firmware stays in this browser.</p>
-        </section>
-        <section class="output">
-          <div class="row">
-            <h2>Update files</h2>
+          <div class="component" id="MAIN">
+            <b>MAIN</b><code>FT-710_MAIN_V0112.SFL</code><span>Waiting</span>
+          </div>
+          <div class="component" id="DISPLAY">
+            <b>DISPLAY</b><code>FT-710_DISPLAY_V0108.SFL</code><span>Waiting</span>
+          </div>
+          <div class="actions">
+            <a id="save" aria-disabled="true" download="FT-710-KD9WI-v1.0-SD.zip">Download update ZIP</a>
             <button id="reset" type="button" hidden>Clear files</button>
           </div>
-          <div class="component" id="MAIN"><svg><use href="#chip"/></svg><div>MAIN <small>V01-12</small></div><span>Waiting</span></div>
-          <div class="component" id="DISPLAY"><svg><use href="#display"/></svg><div>DISPLAY <small>V01-08</small></div><span>Waiting</span></div>
-          <p id="status" role="status" aria-live="polite">Select both files to create one SD card ZIP.</p>
-          <a id="save" role="button" aria-disabled="true" download="FT-710-KD9WI-v1.0-SD.zip"><svg><use href="#download"/></svg>Download update ZIP</a>
-          <p id="result" hidden>Extract on your PC first. Install MAIN and DISPLAY together.</p>
-        </section>
-      </div>
-      <noscript>This patcher requires JavaScript in a current browser.</noscript>
-      <section class="safety">
-        <div class="flag" aria-hidden="true">!</div>
-        <div><strong>Install MAIN and DISPLAY together.</strong> Back up settings and memories first.
-          This is unofficial firmware. A failed update can leave the radio unusable.
-          It includes SQ9PD’s extended transmit range. Transmit only where authorized.</div>
-      </section>
-      <details id="help">
-        <summary>Installation and radio controls</summary>
-        <div class="steps">
-          <p>Use the <a href="https://www.yaesu.com/product-detail.aspx?CatName=HF+Transceiver+-+Amplifier&amp;Model=FT-710">Yaesu FT-710 February 2024 release</a>. Modified SFL files will be rejected, even if their names match.</p>
-          <p><b>SD card</b> · Extract the ZIP on your computer. Copy the two SFL files to the top-level <code>FT-710</code> folder on a radio-formatted card. Keep your message and backup folders.</p>
-          <p><b>Update</b> · FUNC → EXTENSION SETTING → SD CARD → FIRMWARE UPDATE → DONE. Select MAIN and DISPLAY together. Leave DSP and SDR unchecked. Press UPDATE → OK. Maintain power until automatic shutdown, then restart.</p>
-          <p><b>Meter</b> · FUNC → DISPLAY SETTING → METER → CUSTOM METER. Hold the meter for about half a second to switch views.</p>
-          <p><b>Voice</b> · In USB or LSB, tap PAGE until 4/4. Tap a recorded MSG button to transmit once. Hold it for half a second to loop. Tap it again, press STEP/MCH or briefly press mic PTT to cancel. These buttons transmit even with BK-IN off.</p>
-          <p><b>Repeats</b> · FUNC → OPERATION SETTING → VOICE KEYER → set delay and repeat count → SAVE. Start with one repeat and monitor TX.</p>
-          <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener">Open the illustrated guide ↗</a>
+          <p id="status" role="status" aria-live="polite">Your files are processed in this browser and never uploaded.</p>
+          <p id="result" hidden>Extract the ZIP on your computer before copying the files to your card.</p>
+          <noscript>Enable JavaScript to run the patcher in your browser.</noscript>
         </div>
-      </details>
-    </main>
-    <footer>Base firmware mod by <a href="https://sq9pd.pl/ft-710">SQ9PD (V3.2)</a> <span>·</span> Meter inspired by <a href="https://github.com/WG3U/ftx1-workshop">WG3U’s FTX-1 project</a></footer>
-  </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>2</span> Install on the radio</h2>
+      <div>
+        <p><strong>Install MAIN and DISPLAY together.</strong> Back up settings and memories first. A failed or interrupted update can leave the radio unusable.</p>
+        <details>
+          <summary>Installation and radio controls</summary>
+          <div class="steps">
+            <ol>
+              <li>Extract the update ZIP on your computer. Copy both files to the top-level <code>FT-710</code> folder on a card formatted by the radio. Keep the message and backup folders.</li>
+              <li>With the radio off, insert the card. Power on and open <b>FUNC → EXTENSION SETTING → SD CARD → FIRMWARE UPDATE → DONE</b>.</li>
+              <li>Check <b>MAIN V01-12</b> and <b>DISPLAY V01-08</b>. Leave DSP and SDR unchecked. Touch <b>UPDATE → OK</b>. Keep power connected and the card in place until automatic shutdown, then turn the radio on.</li>
+            </ol>
+            <h3>Custom meter</h3>
+            <p>FUNC → DISPLAY SETTING → METER → CUSTOM METER. Hold the meter for about half a second to switch views.</p>
+            <h3>Voice keyer</h3>
+            <p>In USB or LSB, tap PAGE until 4/4. Tap a recorded MSG button to transmit once or hold it for half a second to loop. These buttons transmit even with BK-IN off.</p>
+            <p>Tap the active button again, press STEP/MCH or briefly press mic PTT to cancel. Set repeat delay and count under FUNC → OPERATION SETTING → VOICE KEYER → SAVE.</p>
+            <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener">See the illustrated operator guide (PDF)</a>
+          </div>
+        </details>
+        <p class="notice">This edition includes SQ9PD’s extended transmit range. Transmit only where authorized.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Based on <a href="https://sq9pd.pl/ft-710">SQ9PD’s FT-710 Mod V3.2</a>.</span>
+    <span>Meter inspired by <a href="https://github.com/WG3U/ftx1-workshop">WG3U’s FTX-1 project</a>.</span>
+  </footer>
 </body>
 </html>
