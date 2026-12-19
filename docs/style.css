@@ -30,7 +30,8 @@ h1, h2, h3 {
 h1 { font-size: clamp(31px, 4.3vw, 39px); letter-spacing: .005em }
 h1 span { color: #ccc; font-size: .75em }
 nav { gap: 29px; font-size: 15px }
-.intro { margin: 22px 0; font-size: 17px }
+.intro { margin: 22px 0; font-size: 17px; text-align: center }
+.intro img { display: block; max-width: 100%; height: auto; margin: 0 auto 14px }
 section {
   display: grid;
   grid-template-columns: 24% 1fr;

@@ -42,6 +42,9 @@ def run(origin, bundle, channel):
         page.on('request', lambda r: calls.append((r.method, r.url, r.post_data is not None)))
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(origin, wait_until='networkidle')
+        screen = page.locator('main .intro img')
+        expect(screen).to_be_visible()
+        assert screen.evaluate('img => img.naturalWidth === 800 && img.naturalHeight === 480')
         picker, save, status = (page.locator(i) for i in ('#picker', '#save', '#status'))
         clear = page.locator('#reset')
         def disabled():
@@ -110,7 +113,7 @@ def run(origin, bundle, channel):
             parsed = urlsplit(url)
             assert method == 'GET' and not has_body and url.startswith(origin)
             assert not parsed.query and not parsed.fragment
-            assert parsed.path.endswith(('/', '.css', '.js', '.delta', '.svg', '.ico')), url
+            assert parsed.path.endswith(('/', '.css', '.js', '.delta', '.svg', '.ico', '/ft-710-screen.png')), url
         print('Mobile layout passed. Browser requests used only static GET paths.')
         print('ZIP SHA-256', hashlib.sha256(first).hexdigest())
         browser.close()
