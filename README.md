@@ -4,7 +4,7 @@
 
 FT-710 KD9WI Edition v1.0 adds a four-row meter and a voice keyer to **[SQ9PD’s FT-710 Mod V3.2](https://sq9pd.pl/ft-710)**. The meter design was inspired by **[WG3U’s FTX-1 Workshop](https://github.com/WG3U/ftx1-workshop)**. The PDF begins with five new pages for the KD9WI Edition and includes SQ9PD’s original English manual with permission.
 
-This unofficial firmware has been tested by the project owner on a Yaesu FT-710. A failed update can make the radio unusable. The base mod extends the transmit range. Use only frequencies and modes you are authorized to transmit on. Software testing cannot guarantee safe hardware programming or physical TX release.
+The project owner has tested this unofficial firmware on a Yaesu FT-710. The base mod extends the transmit range. Use only frequencies and modes you are authorized to transmit on.
 
 ## Create an update
 
@@ -22,7 +22,7 @@ This unofficial firmware has been tested by the project owner on a Yaesu FT-710.
 | Change colors | CUSTOM METER → COLORS → SAVE |
 | Record a message | In a voice mode, FUNC → MESSAGE → MEM → slot 1–5. Use mic PTT to record |
 | Play or repeat | From the home screen in USB or LSB, tap PAGE to 4/4. Tap a recorded MSG to transmit once or hold it for half a second to loop |
-| Stop or cancel | Tap the active MSG, press STEP/MCH or briefly press mic PTT. Confirm return to receive |
+| Stop a loop | Tap the active MSG, press STEP/MCH or briefly press mic PTT. This works during playback and between calls. |
 | Set the RX delay and repeat count | FUNC → OPERATION SETTING → VOICE KEYER → SAVE |
 
 PAGE 4 buttons **transmit even with BK-IN off**. For a local preview, use the original MESSAGE menu with BK-IN off. The repeat count is the number of *extra* plays. For example, a count of 1 plays the message twice.
