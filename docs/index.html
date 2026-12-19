@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0e1419">
-  <meta name="description" content="Create the FT-710 custom meter and voice keyer update in your browser from original Yaesu firmware.">
-  <title>FT-710 firmware patcher · RC2</title>
+  <meta name="description" content="Create the FT-710 KD9WI Edition custom meter and voice keyer update in your browser from original Yaesu firmware.">
+  <title>FT-710 KD9WI Edition · Firmware patcher v1.0</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="patcher.js"></script>
@@ -26,7 +26,7 @@
     <header>
       <div class="brand"><img src="mark.svg" width="34" height="34" alt=""> FT-710</div>
       <nav>
-        <a href="FT-710-RC2-Guide.pdf" target="_blank" rel="noopener"><svg><use href="#book"/></svg> Guide <span>PDF</span></a>
+        <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener"><svg><use href="#book"/></svg> Guide <span>PDF</span></a>
         <a href="https://github.com/RiskAndReward1337/ft710-patcher">GitHub <svg><use href="#arrow"/></svg></a>
       </nav>
     </header>
@@ -34,8 +34,8 @@
       <div class="intro">
         <div class="scope" aria-hidden="true"><canvas id="trace"></canvas><span>14.250.000</span></div>
         <div class="introText">
-          <div class="version">FT-710 MOD <i></i> V3.2 <b>RC2</b></div>
-          <h1>Firmware patcher</h1>
+          <div class="version">FIRMWARE PATCHER <b>v1.0</b></div>
+          <h1>KD9WI Edition</h1>
           <p>Four customizable meter rows and a voice keyer on PAGE 4.</p>
         </div>
       </div>
@@ -60,7 +60,7 @@
           <div class="component" id="MAIN"><svg><use href="#chip"/></svg><div>MAIN <small>V01-12</small></div><span>Waiting</span></div>
           <div class="component" id="DISPLAY"><svg><use href="#display"/></svg><div>DISPLAY <small>V01-08</small></div><span>Waiting</span></div>
           <p id="status" role="status" aria-live="polite">Select both files to create one SD card ZIP.</p>
-          <a id="save" role="button" aria-disabled="true" download="FT-710-Custom-V3.2-RC2-SD.zip"><svg><use href="#download"/></svg>Download update ZIP</a>
+          <a id="save" role="button" aria-disabled="true" download="FT-710-KD9WI-v1.0-SD.zip"><svg><use href="#download"/></svg>Download update ZIP</a>
           <p id="result" hidden>Extract on your PC first. Install MAIN and DISPLAY together.</p>
         </section>
       </div>
@@ -68,7 +68,7 @@
       <section class="safety">
         <div class="flag" aria-hidden="true">!</div>
         <div><strong>Install MAIN and DISPLAY together.</strong> Back up settings and memories first.
-          This unofficial release candidate can leave the radio unusable if the update fails.
+          This is unofficial firmware. A failed update can leave the radio unusable.
           It includes SQ9PD’s extended transmit range. Transmit only where authorized.</div>
       </section>
       <details id="help">
@@ -80,11 +80,11 @@
           <p><b>Meter</b> · FUNC → DISPLAY SETTING → METER → CUSTOM METER. Hold the meter for about half a second to switch views.</p>
           <p><b>Voice</b> · In USB or LSB, tap PAGE until 4/4. Tap a recorded MSG button to transmit once. Hold it for half a second to loop. Tap it again, press STEP/MCH or briefly press mic PTT to cancel. These buttons transmit even with BK-IN off.</p>
           <p><b>Repeats</b> · FUNC → OPERATION SETTING → VOICE KEYER → set delay and repeat count → SAVE. Start with one repeat and monitor TX.</p>
-          <a href="FT-710-RC2-Guide.pdf" target="_blank" rel="noopener">Open the illustrated guide ↗</a>
+          <a href="FT-710-KD9WI-Guide.pdf" target="_blank" rel="noopener">Open the illustrated guide ↗</a>
         </div>
       </details>
     </main>
-    <footer>Base firmware mod by <a href="https://sq9pd.pl/ft-710">SQ9PD</a> <span>·</span> Meter inspired by <a href="https://github.com/WG3U/ftx1-workshop">WG3U’s FTX-1 project</a></footer>
+    <footer>Base firmware mod by <a href="https://sq9pd.pl/ft-710">SQ9PD (V3.2)</a> <span>·</span> Meter inspired by <a href="https://github.com/WG3U/ftx1-workshop">WG3U’s FTX-1 project</a></footer>
   </div>
 </body>
 </html>

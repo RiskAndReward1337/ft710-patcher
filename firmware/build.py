@@ -1,4 +1,4 @@
-"""Build RC2 application payloads from SQ9PD FT-710 V3.2 application payloads."""
+"""Build KD9WI Edition v1.0 application payloads from SQ9PD FT-710 V3.2 application payloads."""
 
 import argparse
 from hashlib import sha256
@@ -443,7 +443,7 @@ COMPONENTS = [
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base', type=Path, help='SQ9PD V3.2 payload directory')
-    parser.add_argument('output', type=Path, help='New directory for RC2 payloads')
+    parser.add_argument('output', type=Path, help='New directory for KD9WI Edition v1.0 payloads')
     args = parser.parse_args()
     prepared = {}
     for name, transform, before, after in COMPONENTS:
@@ -452,7 +452,7 @@ def main():
             raise ValueError(f'Unexpected SQ9PD V3.2 input {name}')
         output = transform(original, voice_keyer=True)
         if sha256(output).hexdigest() != after:
-            raise ValueError(f'Unexpected RC2 payload {name}. Check compiler version and source.')
+            raise ValueError(f'Unexpected KD9WI Edition v1.0 payload {name}. Check compiler version and source.')
         prepared[name] = output
     args.output.mkdir(parents=True, exist_ok=False)
     for name, data in prepared.items():

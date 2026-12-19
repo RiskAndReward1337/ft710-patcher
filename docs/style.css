@@ -26,7 +26,6 @@ button {border:none; background:none; font:inherit; cursor:pointer; padding:0}
 .introText {position:relative; pointer-events:none}
 .version {font:600 13px var(--mono); color:var(--green); letter-spacing:1.2px; gap:10px}
 .version b {background:#293132; border-radius:4px; padding:4px 7px; color:#ffc283; font-size:12px}
-.version i {height:4px; width:4px; border-radius:50%; background:currentColor}
 h1 {margin:13px 0 11px; font-size:clamp(40px,5.3vw,61px); font-weight:650; line-height:1.06; letter-spacing:-.055em}
 p {margin:0}
 .intro p {font-size:17px; color:#b7c5cf}

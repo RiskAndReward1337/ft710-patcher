@@ -99,7 +99,7 @@ async function accept(input) {
     url = URL.createObjectURL(zip);
     save.href = url;
     save.setAttribute("aria-disabled", "false");
-    message("Both RC2 files verified. Your ZIP is ready.", "success");
+    message("Both firmware files verified. Your ZIP is ready.", "success");
     $("result").hidden = false;
   } catch (e) {
     if (ticket !== epoch) return;

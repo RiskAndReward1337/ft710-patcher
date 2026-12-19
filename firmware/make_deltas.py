@@ -1,4 +1,4 @@
-"""Generate the two fixed RC2 update deltas from local, verified SFL pairs."""
+"""Generate the two fixed KD9WI Edition v1.0 update deltas from local, verified SFL pairs."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -22,7 +22,7 @@ def read(folder, name, expected):
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("original", type=Path, help="Directory containing the two Yaesu originals")
-    args.add_argument("release", type=Path, help="Directory containing the known RC2 pair")
+    args.add_argument("release", type=Path, help="Directory containing the known KD9WI Edition v1.0 pair")
     args.add_argument("destination", type=Path, help="Site directory, normally docs")
     a = args.parse_args()
     outputs, files = {}, []

@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright, expect
 
 MAIN = 'FT-710_MAIN_V0112.SFL'
 DISPLAY = 'FT-710_DISPLAY_V0108.SFL'
-RC2 = {
+RELEASE = {
     MAIN: '4e45001f07f624ec84fb241b84e3d0d10c826aeb8be888d2a7a82832462f410e',
     DISPLAY: '29db30f7284273248bc3130bd9db301eecd11018754712e779092fb75c54bb0e',
 }
@@ -25,15 +25,15 @@ def selection(name, content):
 
 def check_archive(data):
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        assert sorted(archive.namelist()) == sorted('FT-710/' + n for n in RC2)
+        assert sorted(archive.namelist()) == sorted('FT-710/' + n for n in RELEASE)
         assert archive.testzip() is None
-        for name, digest in RC2.items():
+        for name, digest in RELEASE.items():
             assert hashlib.sha256(archive.read('FT-710/' + name)).hexdigest() == digest
 
 
 def run(origin, bundle, channel):
     with zipfile.ZipFile(bundle) as archive:
-        stock = {n: archive.read(next(p for p in archive.namelist() if p.endswith(n))) for n in RC2}
+        stock = {n: archive.read(next(p for p in archive.namelist() if p.endswith(n))) for n in RELEASE}
     main, display = (selection(n, stock[n]) for n in (MAIN, DISPLAY))
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel=channel, headless=True)
@@ -59,7 +59,7 @@ def run(origin, bundle, channel):
             with page.expect_download() as event:
                 save.click()
             item = event.value
-            assert item.suggested_filename == 'FT-710-Custom-V3.2-RC2-SD.zip'
+            assert item.suggested_filename == 'FT-710-KD9WI-v1.0-SD.zip'
             content = Path(item.path()).read_bytes()
             check_archive(content)
             return content
@@ -67,7 +67,7 @@ def run(origin, bundle, channel):
         disabled()
         picker.set_input_files(str(bundle))
         first = download()
-        print('Stock ZIP produces both exact RC2 files, CRCs valid.')
+        print('Stock ZIP produces both exact release files, CRCs valid.')
         bad = bytearray(stock[MAIN])
         bad[len(bad)//2] ^= 1
         reject([selection(MAIN, bytes(bad)), display])

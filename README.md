@@ -1,10 +1,10 @@
-# FT-710 firmware patcher
+# FT-710 KD9WI Edition
 
-[Open the browser patcher](https://riskandreward1337.github.io/ft710-patcher/) · [Read the illustrated guide](https://riskandreward1337.github.io/ft710-patcher/FT-710-RC2-Guide.pdf)
+[Open the browser patcher](https://riskandreward1337.github.io/ft710-patcher/) · [Read the illustrated guide](https://riskandreward1337.github.io/ft710-patcher/FT-710-KD9WI-Guide.pdf)
 
-RC2 adds a four-row meter and a voice keyer to **[SQ9PD’s FT-710 Mod V3.2](https://sq9pd.pl/ft-710)**. The meter design was inspired by **[WG3U’s FTX-1 Workshop](https://github.com/WG3U/ftx1-workshop)**. The PDF begins with five new pages for RC2 and includes SQ9PD’s original English manual with permission.
+FT-710 KD9WI Edition v1.0 adds a four-row meter and a voice keyer to **[SQ9PD’s FT-710 Mod V3.2](https://sq9pd.pl/ft-710)**. The meter design was inspired by **[WG3U’s FTX-1 Workshop](https://github.com/WG3U/ftx1-workshop)**. The PDF begins with five new pages for the KD9WI Edition and includes SQ9PD’s original English manual with permission.
 
-This is an unofficial release candidate for the Yaesu FT-710. A failed update can make the radio unusable. The base mod extends the transmit range. Use only frequencies and modes you are authorized to transmit on. Software testing cannot guarantee safe hardware programming or physical TX release.
+This unofficial firmware has been tested by the project owner on a Yaesu FT-710. A failed update can make the radio unusable. The base mod extends the transmit range. Use only frequencies and modes you are authorized to transmit on. Software testing cannot guarantee safe hardware programming or physical TX release.
 
 ## Create an update
 
@@ -31,7 +31,7 @@ PAGE 4 buttons **transmit even with BK-IN off**. For a local preview, use the or
 
 The version numbers on the radio do not identify the patch. Verify the individual extracted files using SHA-256.
 
-| File | RC2 SHA-256 |
+| File | KD9WI Edition v1.0 SHA-256 |
 | --- | --- |
 | `FT-710_MAIN_V0112.SFL` | `4e45001f07f624ec84fb241b84e3d0d10c826aeb8be888d2a7a82832462f410e` |
 | `FT-710_DISPLAY_V0108.SFL` | `29db30f7284273248bc3130bd9db301eecd11018754712e779092fb75c54bb0e` |

@@ -1,4 +1,4 @@
-# Building the RC2 additions
+# Building the KD9WI Edition v1.0 additions
 
 The browser uses precomputed, hash-pinned differences. **Use original Yaesu files in the browser.** The developer build below starts at a different step, after SQ9PD V3.2 has been applied.
 
@@ -17,7 +17,7 @@ Run from the repository root with Python 3.12 and Zig 0.15.2 on PATH. Set `FT710
 python firmware/build.py /path/to/sq9pd-payloads /path/to/new-output
 ```
 
-The build checks both base hashes. It compiles the display code for Cortex-A9, assembles the MAIN additions, validates expected instructions and requires both output payloads to match the tested RC2 hashes. The resulting payloads are for build verification. Never place raw payloads on an update card.
+The build checks both base hashes. It compiles the display code for Cortex-A9, assembles the MAIN additions, validates expected instructions and requires both output payloads to match the tested KD9WI Edition v1.0 hashes. The resulting payloads are for build verification. Never place raw payloads on an update card.
 
 - `build.py` includes the MAIN firmware edits, button/status transport, serial transmit queue guard, display hooks, control settings and temperature conversion.
 - `records.py` handles MAIN S3 records and checksums.
@@ -26,10 +26,10 @@ The build checks both base hashes. It compiles the display code for Cortex-A9, a
 
 ## Regenerating browser assets
 
-Use a directory of original Yaesu SFL files and a directory of verified RC2 SFL files. Keep both input folders outside this repository.
+Use a directory of original Yaesu SFL files and a directory of verified KD9WI Edition v1.0 SFL files. Keep both input folders outside this repository.
 
 ```sh
-python firmware/make_deltas.py /path/to/yaesu-sfl /path/to/rc2-sfl docs
+python firmware/make_deltas.py /path/to/yaesu-sfl /path/to/custom-sfl docs
 ```
 
 The generator verifies each complete SFL by SHA-256. It stores gzip-compressed byte differences and a release manifest. Hashes in `docs/release.js` pin the source, patch and output independently. A filename or version match alone is insufficient. Different gzip implementations may produce different compressed hashes without changing the resulting images. Always rerun the browser test on the final assets.
