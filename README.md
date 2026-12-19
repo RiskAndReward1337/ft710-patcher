@@ -25,7 +25,7 @@ This is an unofficial release candidate for the Yaesu FT-710. A failed update ca
 | Stop or cancel | Tap the active MSG, press STEP/MCH or briefly press mic PTT. Confirm return to receive |
 | Set the RX delay and repeat count | FUNC → OPERATION SETTING → VOICE KEYER → SAVE |
 
-PAGE 4 buttons **transmit even with BK-IN off**. For a local preview, use the original MESSAGE menu with BK-IN off. The repeat count is the number of *extra* plays. Start with one repeat, low power and a suitable dummy load. Stay at the controls.
+PAGE 4 buttons **transmit even with BK-IN off**. For a local preview, use the original MESSAGE menu with BK-IN off. The repeat count is the number of *extra* plays. For example, a count of 1 plays the message twice.
 
 ## Verification
 
