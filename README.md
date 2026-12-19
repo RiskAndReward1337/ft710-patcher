@@ -22,7 +22,7 @@ The project owner has tested this unofficial firmware on a Yaesu FT-710. The bas
 | Change colors | CUSTOM METER → COLORS → SAVE |
 | Record a message | In a voice mode, FUNC → MESSAGE → MEM → slot 1–5. Use mic PTT to record |
 | Play or repeat | From the home screen in USB or LSB, tap PAGE to 4/4. Tap a recorded MSG to transmit once or hold it for half a second to loop |
-| Stop a loop | Tap the active MSG, press STEP/MCH or briefly press mic PTT. This works during playback and between calls. |
+| Stop playback or a loop | **Briefly press the microphone PTT button** to stop the current message and cancel any repeats. Between calls, the same press cancels the loop. You can also tap the active MSG button or press STEP/MCH. |
 | Set the RX delay and repeat count | FUNC → OPERATION SETTING → VOICE KEYER → SAVE |
 
 PAGE 4 buttons **transmit even with BK-IN off**. For a local preview, use the original MESSAGE menu with BK-IN off. The repeat count is the number of *extra* plays. For example, a count of 1 plays the message twice.
